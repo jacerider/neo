@@ -226,9 +226,17 @@ final class VisibilityFormTest extends KernelTestBase {
     $group = $this->buildGroup($this->formObjectFor($entity), $formState);
 
     // One element per surviving condition, in the order the definitions came
-    // back in, behind the two keys the trait writes itself.
+    // back in, behind the two keys the trait writes itself. That order is the
+    // plugin manager's discovery order, not alphabetical, so it is read from
+    // the manager rather than written out.
+    $conditions = ['request_path', 'response_status', 'user_role'];
+    $order = array_values(array_intersect(
+      array_keys($this->container->get('plugin.manager.condition')->getDefinitions()),
+      $conditions,
+    ));
+    $this->assertEqualsCanonicalizing($conditions, $order);
     $this->assertSame(
-      ['#tree', 'visibility_tabs', 'request_path', 'response_status', 'user_role'],
+      ['#tree', 'visibility_tabs', ...$order],
       array_keys($group)
     );
 
