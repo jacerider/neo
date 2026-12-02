@@ -573,7 +573,7 @@ import { parents, parentsOne, unwrapElement, wrapElement, wrapLiContents } from 
             backElm.appendChild(backIcon.content.cloneNode(true));
           }
           else {
-            backElm.innerHTML = '<i class="text-base-700 text-sm neo-icon neo-icon-font icon-regular-chevron-left" title="Back" aria-hidden="true"></i>';
+            backElm.innerHTML = '<i class="text-neutral-700 text-sm neo-icon neo-icon-font icon-regular-chevron-left" title="Back" aria-hidden="true"></i>';
           }
           elm.appendChild(backElm);
 

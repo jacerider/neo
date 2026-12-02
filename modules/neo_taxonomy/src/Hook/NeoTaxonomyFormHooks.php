@@ -224,7 +224,7 @@ class NeoTaxonomyFormHooks {
     $vocabulary = $form_state->get(['taxonomy', 'vocabulary']);
     $controls = $vocabulary->getThirdPartySettings('neo_taxonomy');
 
-    $form['help']['#attributes']['class'][] = 'card bg-base-100 text-xs text-base-700 p-2';
+    $form['help']['#attributes']['class'][] = 'card bg-neutral-100 text-xs text-neutral-700 p-2';
     if (
       isset($controls['order']) && empty($controls['order'])
       ||

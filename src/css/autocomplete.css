@@ -19,7 +19,7 @@
   border-width: var(--form-item-border-width);
 
   .linkit-result-line--group.ui-menu-divider {
-    @apply text-xs text-base-900-content sticky top-0 z-10 shadow-sm;
+    @apply text-xs text-neutral-900-content sticky top-0 z-10 shadow-sm;
     background-color: var(--form-item-border-hover);
     border-radius: 0;
     border-width: 0;
@@ -30,7 +30,7 @@
   .ui-menu-item {
 
     .ui-menu-item-wrapper {
-      @apply bg-base-0;
+      @apply bg-neutral-0;
     }
 
     .ui-state-focus,

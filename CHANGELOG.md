@@ -1,5 +1,11 @@
 # Changelog
 
+## Uses neo_color 2.0's `neutral` palette
+
+neo's templates, CSS and TypeScript use `neutral-*` utilities and `--color-neutral-*` in place of
+`base-*`, and the Tom Select dropdown uses neo_base's renamed `bg-form-item-neutral`. Requires
+neo_color `^2` (was `^1`), and needs the matching neo_theme.
+
 ## A slide menu can limit how many levels expand inline
 
 **A new `expand_levels` option stops inline expansion after a set number of

@@ -21,6 +21,6 @@
     "drupal/linkit": "^7.0",
     "jacerider/neo_build": "^1",
     "jacerider/neo_icon": "^1",
-    "jacerider/neo_color": "^1"
+    "jacerider/neo_color": "^2"
   }
 }

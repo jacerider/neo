@@ -163,7 +163,7 @@
 
   .dropdown-input {
     color: rgb(var(--form-item-content));
-    background-color: var(--color-base-0);
+    background-color: var(--color-neutral-0);
     border: 0;
     border-bottom: var(--form-item-border-width) solid var(--form-item-border);
     font-size: var(--text-xm);

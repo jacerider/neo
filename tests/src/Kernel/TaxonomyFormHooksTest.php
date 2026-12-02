@@ -345,7 +345,7 @@ final class TaxonomyFormHooksTest extends KernelTestBase {
     // half of the same branch.
     $this->assertSame('A flat vocabulary.', $overview['help']['message']['#markup']);
     $this->assertContains(
-      'card bg-base-100 text-xs text-base-700 p-2',
+      'card bg-neutral-100 text-xs text-neutral-700 p-2',
       $overview['help']['#attributes']['class']
     );
     // With linking off the term title stops being a link.

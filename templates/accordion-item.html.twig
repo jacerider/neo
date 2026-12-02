@@ -17,7 +17,7 @@
  * @ingroup themeable
  */
 #}
-<div{{ attributes.addClass('divide-y divide-base-100') }}>
+<div{{ attributes.addClass('divide-y divide-neutral-100') }}>
   {%
     set iconSize = 16
   %}
@@ -47,7 +47,7 @@
       'rounded-sm',
       'text-form-item-label',
       'hover:text-form-item-primary',
-      'hover:bg-form-item-base-100',
+      'hover:bg-form-item-neutral-100',
       '[&>.summary]:w-full',
       '[&>.summary]:text-xs',
       '[&>.summary]:font-light',
@@ -86,7 +86,7 @@
     </div>
   {% endif %}
 
-  <div{{ content_attributes.addClass('grid text-sm text-base-600 transition-all duration-300 ease-in-out') }} role="region" x-show="{{ alpine_id }}" x-cloak x-collapse>
+  <div{{ content_attributes.addClass('grid text-sm text-neutral-600 transition-all duration-300 ease-in-out') }} role="region" x-show="{{ alpine_id }}" x-cloak x-collapse>
     <div class="p-form-item">
       {#
         The id is the one FormBuilder already pointed `aria-describedby` at on
@@ -97,7 +97,7 @@
       #}
       {% if description %}
         {% set description_attributes = create_attribute({ id: attributes['aria-describedby'] }) %}
-        <div{{ description_attributes.addClass('pb-2 mb-2 text-xs text-base-600 border-b') }}>{{ description }}</div>
+        <div{{ description_attributes.addClass('pb-2 mb-2 text-xs text-neutral-600 border-b') }}>{{ description }}</div>
       {% endif %}
       {{ children }}
       {{ value }}

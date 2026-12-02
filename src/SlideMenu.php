@@ -859,7 +859,7 @@ class SlideMenu implements RenderableInterface {
       // still being built.
       'icon' => [
         '#markup' => $this->icon(NULL, $icon)->setIconAttributes([
-          'class' => ['text-base-700', 'text-sm'],
+          'class' => ['text-neutral-700', 'text-sm'],
           'title' => $this->t('Back'),
         ]),
       ],
