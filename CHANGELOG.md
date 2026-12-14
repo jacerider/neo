@@ -1,5 +1,14 @@
 # Changelog
 
+## `x-collapse` works on Drupal 11.5
+
+**Accordions, details elements and menus snapped open instead of sliding.** Alpine's Collapse
+plugin has to load before Alpine, and did so through a negative library weight, which Drupal 11.5
+ignores. The plugin then loaded second, never registered, and Alpine logged "You can't use
+[x-collapse] without first installing the Collapse plugin". Both files now ship in
+`neo/library.alpine`, plugin first, which orders them on every core version.
+`neo/library.alpine.collapse` still works and attaches the same library.
+
 ## Uses neo_color 2.0's `neutral` palette
 
 neo's templates, CSS and TypeScript use `neutral-*` utilities and `--color-neutral-*` in place of

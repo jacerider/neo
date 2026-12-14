@@ -105,17 +105,14 @@ library.alpine:
     gpl-compatible: true
   header: true
   js:
+    # Plugins come first: each registers on the event Alpine fires as it
+    # starts, so one that loads after Alpine never registers.
+    lib/js/alpinejs.collapse.min.js: { minified: true, attributes: { defer: true } }
     lib/js/alpinejs.min.js: { minified: true, attributes: { defer: true } }
 
+# The Collapse plugin ships with Alpine above. This name is kept for whatever
+# attaches it.
 library.alpine.collapse:
-  version: 3.13.8
-  license:
-    name: MIT
-    url: https://github.com/alpinejs/alpine/blob/master/LICENSE.md
-    gpl-compatible: true
-  header: true
-  js:
-    lib/js/alpinejs.collapse.min.js: { weight: -10, minified: true, attributes: { defer: true } }
   dependencies:
     - neo/library.alpine
 
