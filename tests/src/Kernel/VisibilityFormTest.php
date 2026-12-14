@@ -467,7 +467,9 @@ final class VisibilityFormTest extends KernelTestBase {
    * entity's new conditions.
    *
    * The cast is guarded by `array_key_exists`, so a condition that submitted no
-   * negate at all is left without one rather than given `FALSE`; all three
+   * negate at all is passed on without one. Since Drupal 11.5 core's own
+   * validator then gives it `FALSE`; before that the key stays missing. Either
+   * way the condition is not negated, and that is what is asserted. All three
    * cases are here. `assertTrue()`/`assertFalse()` are strict — PHPUnit's
    * `IsTrue` constraint compares with `===` — which is what matters, because
    * the values going in are the integer and the string a real form hands back
@@ -527,9 +529,9 @@ final class VisibilityFormTest extends KernelTestBase {
     // Cast to real booleans, from the integer and the string a form hands back.
     $this->assertTrue($formState->getValue(['visibility', 'user_role', 'negate']));
     $this->assertFalse($formState->getValue(['visibility', 'request_path', 'negate']));
-    $this->assertArrayNotHasKey(
-      'negate',
-      $formState->getValue(['visibility', 'response_status'])
+    // Missing before Drupal 11.5, FALSE since: not negated in both.
+    $this->assertFalse(
+      $formState->getValue(['visibility', 'response_status', 'negate'], FALSE)
     );
 
     // Nothing the conditions objected to.
