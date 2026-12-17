@@ -319,11 +319,44 @@ trait NeoNestedEntityFormTrait {
     $inner_form_state->set('inner_form_parents', $parents);
     $inner_form_state->set('inner_form_key', $key);
 
-    // Inline entity form support.
-    $inner_form_state->set('inline_entity_form', NestedArray::mergeDeep($inner_form_state->get('inline_entity_form') ?? [], $form_state->get('inline_entity_form') ?? []));
-    $form_state->set('inline_entity_form', $inner_form_state->get('inline_entity_form'));
+    static::syncInlineEntityFormState($inner_form_state, $form_state);
 
     return $inner_form_state;
+  }
+
+  /**
+   * Keeps the inline entity form widget state in step across both states.
+   *
+   * IEF keeps each widget's state in the form state, under its IEF id, and
+   * writes it from both sides: the widget, its submit handlers and the inner
+   * validation use the inner form state, while the complete form's element
+   * validation (row weights) uses the outer one.
+   *
+   * The two cannot be merged. A widget lists its rows under numeric deltas, so
+   * a deep merge appends the outer copy to the inner one on every call, and the
+   * rows multiply; and a merge that keeps keys would bring back a row the
+   * inner side just removed. Instead each widget is taken from whichever side
+   * changed since the last sync, and from the inner side when both did, as the
+   * inner side has also run the outer side's validation by then.
+   *
+   * @param \Drupal\Core\Form\FormStateInterface $inner_form_state
+   *   The inner form state.
+   * @param \Drupal\Core\Form\FormStateInterface $form_state
+   *   The outer form state.
+   */
+  protected static function syncInlineEntityFormState(FormStateInterface $inner_form_state, FormStateInterface $form_state): void {
+    $inner = $inner_form_state->get('inline_entity_form') ?? [];
+    $outer = $form_state->get('inline_entity_form') ?? [];
+    $synced = $inner_form_state->get('inline_entity_form_synced') ?? [];
+    $state = [];
+    foreach (array_keys($inner + $outer) as $ief_id) {
+      $innerWidget = $inner[$ief_id] ?? NULL;
+      $state[$ief_id] = $innerWidget === ($synced[$ief_id] ?? NULL) ? ($outer[$ief_id] ?? NULL) : $innerWidget;
+    }
+    $state = array_filter($state, fn ($widget) => $widget !== NULL);
+    $inner_form_state->set('inline_entity_form', $state);
+    $inner_form_state->set('inline_entity_form_synced', $state);
+    $form_state->set('inline_entity_form', $state);
   }
 
   /**
